@@ -1,0 +1,42 @@
+{
+  "name": "main/waitroom/bots/x4/rep3",
+  "config": "waitroom",
+  "load": "bots",
+  "level": 4,
+  "rep": 3,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 39.6,
+  "n_humans": 3564,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 255,
+  "classes": [
+    "Buyer",
+    "Bot"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 0,
+    "N_BOTS": 10,
+    "BOT_PAUSE_S": 1.0,
+    "BOT_IP_POOL": 50
+  },
+  "mode_env": {
+    "WR_RATE": "7.43",
+    "WR_POLL_S": "5",
+    "WR_SESSION_S": "60"
+  },
+  "extra": {},
+  "started": 1796545014.679492,
+  "finished": 1796545274.4244218,
+  "locust_rc": 0,
+  "redis": {
+    "sold": 1067,
+    "wr:admitted": 1734,
+    "wr:dropped": 2269,
+    "wr:seq": 4003
+  }
+}

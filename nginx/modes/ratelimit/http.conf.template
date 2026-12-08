@@ -1,0 +1,2 @@
+limit_req_zone $binary_remote_addr zone=perip:32m rate=${RL_RATE};
+limit_req_status 429;

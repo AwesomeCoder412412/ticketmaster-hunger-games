@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,reserve,CatchResponseError('status 0'),244,2026-12-06T01:10:10Z,2026-12-06T01:11:45Z
+GET,event,CatchResponseError('status 0'),298,2026-12-06T01:10:11Z,2026-12-06T01:11:45Z
+POST,reserve,CatchResponseError('status 429'),105,2026-12-06T01:12:09Z,2026-12-06T01:13:02Z
+GET,home,CatchResponseError('status 0'),194,2026-12-06T01:10:11Z,2026-12-06T01:11:40Z

@@ -1,0 +1,7 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,reserve,CatchResponseError('status 0'),787,2026-12-06T22:30:14Z,2026-12-06T22:32:41Z
+GET,event,CatchResponseError('status 0'),1442,2026-12-06T22:30:14Z,2026-12-06T22:32:42Z
+POST,reserve,CatchResponseError('status 504'),2216,2026-12-06T22:30:58Z,2026-12-06T22:32:36Z
+GET,event,CatchResponseError('status 504'),4581,2026-12-06T22:30:58Z,2026-12-06T22:32:36Z
+GET,home,CatchResponseError('status 0'),3697,2026-12-06T22:30:14Z,2026-12-06T22:32:37Z
+GET,home,CatchResponseError('status 504'),8424,2026-12-06T22:30:58Z,2026-12-06T22:32:36Z

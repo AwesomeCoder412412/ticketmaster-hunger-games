@@ -1,0 +1,38 @@
+{
+  "name": "main/ratelimit/flash/x2/rep2",
+  "config": "ratelimit",
+  "load": "flash",
+  "level": 2,
+  "rep": 2,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 19.8,
+  "n_humans": 1782,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 195,
+  "classes": [
+    "Buyer"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 0,
+    "N_BOTS": 0
+  },
+  "mode_env": {
+    "RL_RATE": "1r/s",
+    "RL_BURST": "5"
+  },
+  "extra": {},
+  "started": 1796590591.085024,
+  "finished": 1796590789.2691772,
+  "locust_rc": 1,
+  "redis": {
+    "sold": 1670,
+    "wr:admitted": 0,
+    "wr:dropped": 0,
+    "wr:seq": 0
+  }
+}

@@ -1,0 +1,4 @@
+location /api/ {
+    limit_req zone=perip burst=${RL_BURST} nodelay;
+    proxy_pass http://app;
+}

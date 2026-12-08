@@ -1,0 +1,36 @@
+{
+  "name": "main/none/refresh/x0.5/rep2",
+  "config": "none",
+  "load": "refresh",
+  "level": 0.5,
+  "rep": 2,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 4.95,
+  "n_humans": 446,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 195,
+  "classes": [
+    "Buyer",
+    "Refresher"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 1,
+    "N_BOTS": 0
+  },
+  "mode_env": {},
+  "extra": {},
+  "started": 1796595997.4921012,
+  "finished": 1796596196.6551812,
+  "locust_rc": 0,
+  "redis": {
+    "sold": 446,
+    "wr:admitted": 0,
+    "wr:dropped": 0,
+    "wr:seq": 0
+  }
+}

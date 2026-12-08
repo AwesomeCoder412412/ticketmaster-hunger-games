@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,queue_join,CatchResponseError('status 502'),2,2026-12-05T19:35:34Z,2026-12-05T19:35:58Z
+POST,queue_join,CatchResponseError('status 500'),37,2026-12-05T19:35:06Z,2026-12-05T19:36:06Z
+GET,queue_status,CatchResponseError('status 500'),2297,2026-12-05T19:35:04Z,2026-12-05T19:36:44Z

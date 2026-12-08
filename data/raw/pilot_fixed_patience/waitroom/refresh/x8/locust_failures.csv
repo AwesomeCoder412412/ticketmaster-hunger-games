@@ -1,0 +1,9 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,reserve,CatchResponseError('status 500'),5,2026-12-05T19:42:24Z,2026-12-05T19:43:01Z
+POST,reserve,CatchResponseError('status 0'),7,2026-12-05T19:42:34Z,2026-12-05T19:43:15Z
+POST,queue_join,CatchResponseError('status 500'),6,2026-12-05T19:43:21Z,2026-12-05T19:43:25Z
+GET,event,CatchResponseError('status 0'),43,2026-12-05T19:42:40Z,2026-12-05T19:43:10Z
+GET,queue_status,CatchResponseError('status 500'),3436,2026-12-05T19:42:16Z,2026-12-05T19:43:40Z
+POST,reserve,CatchResponseError('status 409'),4,2026-12-05T19:42:37Z,2026-12-05T19:42:55Z
+GET,event,CatchResponseError('status 500'),8,2026-12-05T19:42:33Z,2026-12-05T19:43:12Z
+GET,home,CatchResponseError('status 0'),12,2026-12-05T19:42:52Z,2026-12-05T19:43:10Z

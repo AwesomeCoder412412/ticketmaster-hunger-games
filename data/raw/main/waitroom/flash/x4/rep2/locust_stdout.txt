@@ -1,0 +1,46 @@
+
+--- stderr ---
+ Container thg-locust-run-43bfd925a2ae Creating 
+ Container thg-locust-run-43bfd925a2ae Created 
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      event                                                                            694     0(0.00%) |    114      30    2413     71 |    3.96        0.00
+GET      home                                                                             694     0(0.00%) |    125      10     690     87 |    3.96        0.00
+POST     queue_join                                                                      3564     0(0.00%) |      8       1      39      7 |   20.36        0.00
+GET      queue_status                                                                   37603     0(0.00%) |      3       0      40      3 |  214.78        0.00
+POST     reserve                                                                          694     0(0.00%) |    451      61    2573    250 |    3.96        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     43249     0(0.00%) |     15       0    2573      3 |  247.03        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      event                                                                                  71    110    130    160    240    340    440    670   2400   2400   2400    694
+GET      home                                                                                   87    130    160    190    300    390    460    630    690    690    690    694
+POST     queue_join                                                                              7      9     10     10     13     17     23     25     38     39     39   3564
+GET      queue_status                                                                            3      4      5      5      7      9     13     17     34     40     40  37603
+POST     reserve                                                                               250    490    670    760   1100   1300   1900   2200   2573   2573   2573    694
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              3      5      6      6     10     24    140    300   1300   2300   2573  43249
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-06T00:55:00Z <Greenlet at 0xe2a0eaa480e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xe2a0eaa08c20>>> failed with ValueError
+
+[2026-12-06 00:55:00,955] 2e491b1ca482/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0xe2a0eaa480e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xe2a0eaa08c20>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ^^^^^^^
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.

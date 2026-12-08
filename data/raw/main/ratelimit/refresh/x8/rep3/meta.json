@@ -1,0 +1,39 @@
+{
+  "name": "main/ratelimit/refresh/x8/rep3",
+  "config": "ratelimit",
+  "load": "refresh",
+  "level": 8,
+  "rep": 3,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 79.2,
+  "n_humans": 7128,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 195,
+  "classes": [
+    "Buyer",
+    "Refresher"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 1,
+    "N_BOTS": 0
+  },
+  "mode_env": {
+    "RL_RATE": "1r/s",
+    "RL_BURST": "5"
+  },
+  "extra": {},
+  "started": 1796540495.3702059,
+  "finished": 1796540693.54905,
+  "locust_rc": 1,
+  "redis": {
+    "sold": 478,
+    "wr:admitted": 0,
+    "wr:dropped": 0,
+    "wr:seq": 0
+  }
+}

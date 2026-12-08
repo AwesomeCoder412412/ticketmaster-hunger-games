@@ -1,0 +1,53 @@
+
+--- stderr ---
+ Container thg-locust-run-f6cfefd703f4 Creating 
+ Container thg-locust-run-f6cfefd703f4 Created 
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      event                                                                          15303 13152(85.94%) |   5230      46   10018   5000 |   89.64       77.04
+GET      home                                                                           39687 35226(88.76%) |   5172      14   10056   5000 |  232.48      206.35
+POST     reserve                                                                         5457 4559(83.54%) |   5417     106   10016   5000 |   31.97       26.71
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     60447 52937(87.58%) |   5209      14   10056   5000 |  354.09      310.10
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      event                                                                                5000   5000   5000   5000  10000  10000  10000  10000  10000  10000  10000  15303
+GET      home                                                                                 5000   5000   5000   5000  10000  10000  10000  10000  10000  10000  10000  39687
+POST     reserve                                                                              5000   5000   5000   5000  10000  10000  10000  10000  10000  10000  10000   5457
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           5000   5000   5000   5000  10000  10000  10000  10000  10000  10000  10000  60447
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+1723               GET event: 'status 0'                                                                               
+4550               GET home: 'status 0'                                                                                
+655                POST reserve: 'status 0'                                                                            
+30676              GET home: 'status 504'                                                                              
+3904               POST reserve: 'status 504'                                                                          
+11429              GET event: 'status 504'                                                                             
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-06T19:49:51Z <Greenlet at 0xef98b203c0e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xef98b1ffcc20>>> failed with ValueError
+
+[2026-12-06 19:49:51,512] 87bf3aee1c9f/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0xef98b203c0e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xef98b1ffcc20>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ^^^^^^^
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.

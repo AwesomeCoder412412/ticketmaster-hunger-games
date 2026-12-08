@@ -1,0 +1,38 @@
+{
+  "name": "main/ratelimit/flash/x1/rep1",
+  "config": "ratelimit",
+  "load": "flash",
+  "level": 1,
+  "rep": 1,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 9.9,
+  "n_humans": 891,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 195,
+  "classes": [
+    "Buyer"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 0,
+    "N_BOTS": 0
+  },
+  "mode_env": {
+    "RL_RATE": "1r/s",
+    "RL_BURST": "5"
+  },
+  "extra": {},
+  "started": 1796511722.329403,
+  "finished": 1796512785.107796,
+  "locust_rc": 0,
+  "redis": {
+    "sold": 43,
+    "wr:admitted": 0,
+    "wr:dropped": 0,
+    "wr:seq": 0
+  }
+}

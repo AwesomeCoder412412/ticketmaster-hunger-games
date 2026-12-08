@@ -1,0 +1,35 @@
+{
+  "name": "main/none/flash/x2/rep1",
+  "config": "none",
+  "load": "flash",
+  "level": 2,
+  "rep": 1,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 19.8,
+  "n_humans": 1782,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 195,
+  "classes": [
+    "Buyer"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 0,
+    "N_BOTS": 0
+  },
+  "mode_env": {},
+  "extra": {},
+  "started": 1796500251.336434,
+  "finished": 1796500449.506041,
+  "locust_rc": 1,
+  "redis": {
+    "sold": 1699,
+    "wr:admitted": 0,
+    "wr:dropped": 0,
+    "wr:seq": 0
+  }
+}

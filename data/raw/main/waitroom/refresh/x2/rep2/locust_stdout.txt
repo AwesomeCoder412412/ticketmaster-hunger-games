@@ -1,0 +1,55 @@
+
+--- stderr ---
+ Container thg-locust-run-b453b687fd9e Creating 
+ Container thg-locust-run-b453b687fd9e Created 
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      event                                                                           2487    52(2.09%) |    971      31    8305    720 |   14.26        0.30
+GET      home                                                                             995    24(2.41%) |    722      10   10003    350 |    5.70        0.14
+POST     queue_join                                                                      1782     0(0.00%) |      5       1      27      4 |   10.22        0.00
+GET      queue_status                                                                   48163     0(0.00%) |      2       0      19      2 |  276.14        0.00
+POST     reserve                                                                          978     8(0.82%) |   1967      61   10003   2000 |    5.61        0.05
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     54405    84(0.15%) |     95       0   10003      2 |  311.93        0.48
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      event                                                                                 720   1100   1400   1600   2200   2700   5000   5000   5000   8300   8300   2487
+GET      home                                                                                  350    680    990   1000   1400   1700   5000   8400  10000  10000  10000    995
+POST     queue_join                                                                              4      5      6      6      8     12     16     20     27     27     27   1782
+GET      queue_status                                                                            2      2      3      3      3      4      5      7     16     17     19  48163
+POST     reserve                                                                              2000   2800   3200   3400   3900   4200   4700   5000  10000  10000  10000    978
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              2      3      3      3      6    410   1600   2600   5000  10000  10000  54405
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+52                 GET event: 'status 0'                                                                               
+7                  POST reserve: 'status 0'                                                                            
+1                  POST reserve: 'status 409'                                                                          
+24                 GET home: 'status 0'                                                                                
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-06T01:56:28Z <Greenlet at 0xe2cd0a95bce0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xe2cd0a7dcc20>>> failed with ValueError
+
+[2026-12-06 01:56:28,956] 47737279c4a9/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0xe2cd0a95bce0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0xe2cd0a7dcc20>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ^^^^^^^
+  File "/opt/venv/lib/python3.14/site-packages/locust/stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.

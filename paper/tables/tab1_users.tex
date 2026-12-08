@@ -1,0 +1,17 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+Load & Defense & Got ticket & Blocked & Timed out & Error & Median wait (s) & Max wait (s) & Bot share \\
+\midrule
+Flash crowd & No defense & 32\% & 0\% & 17\% & 51\% & 46.2 & 91.1 & -- \\
+ & Rate limit & 32\% & 0\% & 18\% & 50\% & 46.1 & 91.3 & -- \\
+ & Waiting room & 19\% & 0\% & 81\% & 0\% & 44.6 & 91.0 & -- \\
+\midrule
+Refreshers & No defense & 16\% & 0\% & 24\% & 59\% & 53.4 & 90.3 & -- \\
+ & Rate limit & 16\% & 0\% & 25\% & 58\% & 54.7 & 91.0 & -- \\
+ & Waiting room & 19\% & 0\% & 81\% & 0\% & 50.2 & 94.1 & -- \\
+\midrule
+Bots + buyers & No defense & 30\% & 0\% & 17\% & 53\% & 46.6 & 91.7 & 11\% \\
+ & Rate limit & 29\% & 0\% & 16\% & 54\% & 46.1 & 91.1 & 12\% \\
+ & Waiting room & 18\% & 0\% & 82\% & 0\% & 45.0 & 90.6 & 5\% \\
+\bottomrule
+\end{tabular}

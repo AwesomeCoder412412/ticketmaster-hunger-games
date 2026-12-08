@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,reserve,CatchResponseError('status 429'),358,2026-12-06T08:52:36Z,2026-12-06T08:54:55Z
+GET,home,CatchResponseError('status 429'),1011,2026-12-06T08:52:37Z,2026-12-06T08:54:40Z
+GET,event,CatchResponseError('status 429'),631,2026-12-06T08:52:38Z,2026-12-06T08:54:53Z

@@ -1,0 +1,68 @@
+# Testbed: NGINX front end -> FastAPI ticket origin (pinned to ONE core) + Redis,
+# plus a waiting-room service. Locust runs in its own container on separate cores.
+# Core layout assumes a Docker VM with >= 8 CPUs (e.g. `colima start --cpu 8`).
+#
+# Select the defense with MODE=none|ratelimit|waitroom, e.g.
+#   MODE=ratelimit docker compose up -d
+name: thg
+
+x-app-env: &app-env
+  REDIS_HOST: redis
+  WORK_HOME_MS: ${WORK_HOME_MS:-10}
+  WORK_EVENT_MS: ${WORK_EVENT_MS:-30}
+  WORK_RESERVE_MS: ${WORK_RESERVE_MS:-60}
+  WR_SECRET: ${WR_SECRET:-dev-secret}
+  WR_RATE: ${WR_RATE:-7}
+  WR_POLL_S: ${WR_POLL_S:-5}
+  WR_SESSION_S: ${WR_SESSION_S:-60}
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    cpuset: "1"
+
+  app:
+    build: ./app
+    image: thg-app:latest
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000",
+              "--workers", "1", "--backlog", "8192", "--no-access-log",
+              "--timeout-keep-alive", "30"]
+    environment: *app-env
+    cpuset: "0"   # the origin is the bottleneck by construction
+    cpus: 1.0
+    ulimits: { nofile: { soft: 100000, hard: 100000 } }
+    depends_on: [redis]
+
+  waitroom:
+    image: thg-app:latest
+    command: ["sh", "-c", "python admitter.py & exec uvicorn waitroom:app --host 0.0.0.0 --port 8001 --workers 1 --backlog 8192 --no-access-log --timeout-keep-alive 30"]
+    environment: *app-env
+    cpuset: "3"
+    ulimits: { nofile: { soft: 100000, hard: 100000 } }
+    depends_on: [redis, app]
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    environment:
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx/conf.d
+      RL_RATE: ${RL_RATE:-1r/s}
+      RL_BURST: ${RL_BURST:-5}
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/modes/${MODE:-none}:/etc/nginx/templates:ro
+    cpuset: "2"
+    ulimits: { nofile: { soft: 200000, hard: 200000 } }
+    depends_on: [app, waitroom]
+
+  locust:
+    image: locustio/locust:2.48.0
+    profiles: ["load"]
+    entrypoint: ["locust"]
+    working_dir: /mnt/loadgen
+    volumes:
+      - ./loadgen:/mnt/loadgen:ro
+      - ./data:/data
+    cpuset: "4-7"
+    ulimits: { nofile: { soft: 200000, hard: 200000 } }

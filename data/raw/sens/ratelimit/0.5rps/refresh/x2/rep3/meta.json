@@ -1,0 +1,41 @@
+{
+  "name": "sens/ratelimit/0.5rps/refresh/x2/rep3",
+  "config": "ratelimit",
+  "load": "refresh",
+  "level": 2,
+  "rep": 3,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 19.8,
+  "n_humans": 1782,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 195,
+  "classes": [
+    "Buyer",
+    "Refresher"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 1,
+    "N_BOTS": 0
+  },
+  "mode_env": {
+    "RL_RATE": "30r/m",
+    "RL_BURST": "5"
+  },
+  "extra": {
+    "RL_RATE": "30r/m"
+  },
+  "started": 1796590170.9183948,
+  "finished": 1796590369.0512362,
+  "locust_rc": 1,
+  "redis": {
+    "sold": 942,
+    "wr:admitted": 0,
+    "wr:dropped": 0,
+    "wr:seq": 0
+  }
+}

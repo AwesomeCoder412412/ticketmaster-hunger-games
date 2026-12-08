@@ -1,0 +1,39 @@
+{
+  "name": "main/ratelimit/refresh/x4/rep1",
+  "config": "ratelimit",
+  "load": "refresh",
+  "level": 4,
+  "rep": 1,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 39.6,
+  "n_humans": 3564,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 195,
+  "classes": [
+    "Buyer",
+    "Refresher"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 1,
+    "N_BOTS": 0
+  },
+  "mode_env": {
+    "RL_RATE": "1r/s",
+    "RL_BURST": "5"
+  },
+  "extra": {},
+  "started": 1796502172.375367,
+  "finished": 1796502370.575458,
+  "locust_rc": 1,
+  "redis": {
+    "sold": 660,
+    "wr:admitted": 0,
+    "wr:dropped": 0,
+    "wr:seq": 0
+  }
+}

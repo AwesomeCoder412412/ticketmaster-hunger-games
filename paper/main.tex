@@ -1,0 +1,19 @@
+% Standalone preview of the Method and Results sections in ACM format.
+% In the team paper, \input{method} and \input{results} and merge sections.bib.
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\begin{document}
+\title{Ticketmaster Hunger Games: Method and Results (section preview)}
+\author{Avah Harris}\affiliation{\institution{University of Chicago}\country{USA}}
+\author{Jack Segil}\affiliation{\institution{University of Chicago}\country{USA}}
+\author{Arjun Sharma}\affiliation{\institution{University of Chicago}\country{USA}}
+\maketitle
+\input{method}
+\input{results}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{sections}
+\end{document}

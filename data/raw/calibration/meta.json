@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05 13:23",
+  "rows": [
+    {
+      "users": 5,
+      "journeys_per_s": 9.875,
+      "p95_latency_s": 0.3028,
+      "frac_failed": 0.0
+    },
+    {
+      "users": 20,
+      "journeys_per_s": 9.825,
+      "p95_latency_s": 1.2119,
+      "frac_failed": 0.0
+    },
+    {
+      "users": 50,
+      "journeys_per_s": 10.075,
+      "p95_latency_s": 2.836245,
+      "frac_failed": 0.0
+    },
+    {
+      "users": 100,
+      "journeys_per_s": 9.7,
+      "p95_latency_s": 2.577985,
+      "frac_failed": 0.04560810810810811
+    }
+  ]
+}

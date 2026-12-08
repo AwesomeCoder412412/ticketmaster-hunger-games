@@ -1,0 +1,40 @@
+{
+  "name": "main/waitroom/refresh/x0.5/rep2",
+  "config": "waitroom",
+  "load": "refresh",
+  "level": 0.5,
+  "rep": 2,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 4.95,
+  "n_humans": 446,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 255,
+  "classes": [
+    "Buyer",
+    "Refresher"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 1,
+    "N_BOTS": 0
+  },
+  "mode_env": {
+    "WR_RATE": "7.43",
+    "WR_POLL_S": "5",
+    "WR_SESSION_S": "60"
+  },
+  "extra": {},
+  "started": 1796522399.787293,
+  "finished": 1796522659.291946,
+  "locust_rc": 0,
+  "redis": {
+    "sold": 446,
+    "wr:admitted": 446,
+    "wr:dropped": 0,
+    "wr:seq": 446
+  }
+}

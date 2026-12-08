@@ -1,0 +1,41 @@
+{
+  "name": "sens/waitroom/adm0.5C/flash/x4/rep2",
+  "config": "waitroom",
+  "load": "flash",
+  "level": 4,
+  "rep": 2,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 39.6,
+  "n_humans": 3564,
+  "arrival_s": 90,
+  "patience_s": [
+    30,
+    90
+  ],
+  "run_time_s": 255,
+  "classes": [
+    "Buyer"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 0,
+    "N_BOTS": 0
+  },
+  "mode_env": {
+    "WR_RATE": "4.95",
+    "WR_POLL_S": "5",
+    "WR_SESSION_S": "60"
+  },
+  "extra": {
+    "WR_RATE": 4.95
+  },
+  "started": 1796552804.735266,
+  "finished": 1796553065.425396,
+  "locust_rc": 0,
+  "redis": {
+    "sold": 402,
+    "wr:admitted": 906,
+    "wr:dropped": 2658,
+    "wr:seq": 3564
+  }
+}

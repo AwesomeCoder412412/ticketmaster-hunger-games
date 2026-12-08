@@ -1,0 +1,33 @@
+{
+  "name": "pilot/none/refresh/x8",
+  "config": "none",
+  "load": "refresh",
+  "level": 8.0,
+  "rep": 0,
+  "capacity_journeys_per_s": 9.9,
+  "arrival_rate_per_s": 79.2,
+  "n_humans": 7128,
+  "arrival_s": 90,
+  "patience_s": 60,
+  "run_time_s": 170,
+  "classes": [
+    "Buyer",
+    "Refresher"
+  ],
+  "load_params": {
+    "W_BUYER": 1,
+    "W_REFRESHER": 1,
+    "N_BOTS": 0
+  },
+  "mode_env": {},
+  "extra": {},
+  "started": 1796498750.110958,
+  "finished": 1796498923.333616,
+  "locust_rc": 1,
+  "redis": {
+    "sold": 361,
+    "wr:admitted": 0,
+    "wr:dropped": 0,
+    "wr:seq": 0
+  }
+}
