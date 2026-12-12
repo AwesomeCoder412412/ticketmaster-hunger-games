@@ -40,3 +40,6 @@ Each entry is a claim produced by an LLM (or suggested by the instructor), follo
 | No run in the paper was distorted by host sleep | `run_was_clean()` in `experiments/run.py`: duration within planned −5/+30 s and no gap > 15 s in CPU samples; re-checked on every saved run | 168/168 pass; 31 interrupted attempts were discarded and repeated |
 | Every number in results.tex | read from `data/summary/*.csv` or computed from raw data with the scripts in `analysis/`; four claims in the first draft were corrected this way (see reflection log) | done |
 
+
+## Final paper (checked 2026-12-12)
+- **Teammate's quote from FOX 4 (Nov 15, 2022):** draft read "thousands of Swift fans expressing their frustration online." The article text says "Thousands of Swift fans expressed their frustration online." Corrected in the paper. Headline and date confirmed from the page.

@@ -12,6 +12,7 @@ We first record what changed from the proposal, then report throughput and laten
 \paragraph{Scope.}
 Following the instructor's feedback we dropped proof-of-work, Poison Fountain, browser automation (Playwright), LLM-driven agents, and adaptive admission.
 We measure two defenses, a per-address rate limiter and a virtual waiting room, against the same undefended baseline, three traffic mixes, and five load levels.
+We did not run both defenses together or random-order admission, which the proposal listed as optional.
 We added the two special cases the instructor asked for (many buyers behind one address, and one bot holding many queue sessions) and a parameter sensitivity check.
 
 \paragraph{Patience model.}
@@ -171,28 +172,15 @@ During the crowd, bot sessions waited a median 88\,s for admission.
 \label{fig:special}
 \end{figure*}
 
-\begin{table}[t]
-\caption{Buyers behind one shared address ($1\times C$, flash crowd).}
-\label{tab:shared}
-\centering\small
-\resizebox{\columnwidth}{!}{\input{tables/tab2_shared_ip}}
-\end{table}
-
-\begin{table}[t]
-\caption{One bot holding $K$ waiting-room sessions ($4\times C$, flash crowd). Bot tickets count purchases made while humans were still trying; queue times are for sessions that joined while humans were arriving.}
-\label{tab:farm}
-\centering\small
-\resizebox{\columnwidth}{!}{\input{tables/tab3_farm}}
-\end{table}
 
 \paragraph{Many buyers behind one address.}
-This is the only case where the rate limiter blocked legitimate users, and it blocked the wrong ones (Fig.~\ref{fig:special}a, Table~\ref{tab:shared}).
+This is the only case where the rate limiter blocked legitimate users, and it blocked the wrong ones (Fig.~\ref{fig:special}a).
 At $1\times C$ with 10\% of buyers behind one address, it blocked 62\% of those buyers, while every buyer with their own address got a ticket.
 Under no defense and under the waiting room, 100\% of both groups got tickets.
 A per-address limit cannot tell a campus or carrier-grade NAT from a single aggressive client.
 
 \paragraph{One bot, many queue sessions.}
-The waiting room's weakness is identity, not speed (Fig.~\ref{fig:special}b, Table~\ref{tab:farm}).
+The waiting room's weakness is identity, not speed (Fig.~\ref{fig:special}b).
 At $4\times C$ an honest buyer has a 19\% chance of a ticket, so $K$ honest buyers would expect $0.19K$ tickets.
 A single bot holding $K = 20$ sessions on separate addresses obtained 66 tickets while humans were still trying, 18 times the 3.6 expected for 20 honest buyers.
 Its sessions never give up and rejoin immediately after each purchase.
