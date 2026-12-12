@@ -2,6 +2,8 @@
 
 Code and data for the Method and Results sections of *Ticketmaster Hunger Games* (Harris, Segil, Sharma; University of Chicago, Internet Censorship, Autumn 2026).
 
+**Paper:** [final paper (PDF)](https://github.com/AwesomeCoder412412/internet-censorship/blob/main/Ticketmaster_Hunger_Games_Final_Paper.pdf) · **Video:** https://youtu.be/mOBDJRlPNAg
+
 **Question:** when a ticket site is overwhelmed by a flash crowd, refreshers, or bots, what do rate limiting and a virtual waiting room each cost legitimate buyers? We build a small ticket site whose capacity is limited on purpose (the origin is pinned to one CPU core). We put each defense in front of it, overload it with Locust, and record what happened to every simulated person.
 
 ```
